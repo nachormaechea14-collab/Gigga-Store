@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gigga Store — Boutique digital de indumentaria premium. Camisetas originales y réplicas G5 con despacho 24/72hs desde Córdoba a todo el interior de Argentina." />
+  <title>GIGGA STORE — Indumentaria Premium</title>
+
+  <!-- Google Fonts: Bebas Neue (display) + Montserrat (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       SISTEMA DE TOKENS — GIGGA STORE
+       Paleta: Void Black · Carbon · Gigga Gold · White · Ash
+       ============================================================ */
+    :root {
+      /* Oscuros */
+      --void:          #0A0A0A;
+      --carbon:        #141414;
+      --carbon-2:      #1C1C1C;
+      --iron:          #2E2E2E;
+      --ash:           #6B6B6B;
+      --mist:          #A8A8A8;
+
+      /* Blancos */
+      --white:         #FFFFFF;
+      --off-white:     #F4F4F0;
+
+      /* Dorado (derivado del logo GG) */
+      --gold:          #C9A84C;
+      --gold-hi:       #F0D060;
+      --gold-glow:     rgba(201, 168, 76, .10);
+      --gold-border:   rgba(201, 168, 76, .22);
+      --gold-grad:     linear-gradient(135deg, #C9A84C 0%, #F0D060 52%, #C9A84C 100%);
+      --gold-grad-h:   linear-gradient(90deg, #C9A84C 0%, #F0D060 100%);
+
+      /* Tipografías */
+      --f-disp:   'Bebas Neue', sans-serif;
+      --f-head:   'Montserrat', sans-serif;
+      --f-body:   'Inter', sans-serif;
+
+      /* Alturas fijas */
+      --bar-h:    36px;
+      --nav-h:    68px;
+
+      /* Transiciones */
+      --t-f:  .15s ease;
+      --t-b:  .28s ease;
+      --t-s:  .5s  ease;
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--white);
+      font-family: var(--f-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img  { display: block; max-width: 100%; }
+    a    { text-decoration: none; color: inherit; }
+    ul   { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: var(--f-head); }
+
+    /* ============================================================
+       UTILIDADES
+       ============================================================ */
+    /* Texto dorado con gradiente */
+    .u-gold {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* Etiqueta sobrelineal */
+    .u-eye {
+      font-family: var(--f-head);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    /* Contenedor centrado */
+    .wrap {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* Línea divisora dorada */
+    .gold-line {
+      width: 40px;
+      height: 2px;
+      background: var(--gold-grad);
+      margin: .55rem 0 .9rem;
+    }
+
+    /* ============================================================
+       BADGES DE CALIDAD
+       Diferenciación visual clara Original vs G5
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      font-family: var(--f-head);
+      font-size: .54rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      line-height: 1;
+    }
+    .badge-orig { background: var(--gold-grad); color: var(--void); }
+    .badge-g5   { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+
+    /* ============================================================
+       SISTEMA DE BOTONES
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: 13px 28px;
+      font-family: var(--f-head);
+      font-size: .63rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--t-f), box-shadow var(--t-b), color var(--t-b), background var(--t-b), border-color var(--t-b);
+    }
+    /* Primario: relleno dorado */
+    .btn-p {
+      background: var(--gold-grad);
+      color: var(--void);
+      border: none;
+    }
+    .btn-p:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,168,76,.28); }
+    /* Outline: borde dorado */
+    .btn-o {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--gold-border);
+    }
+    .btn-o:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); transform: translateY(-2px); }
+    /* Ghost: filtros / secundarios */
+    .btn-g {
+      background: transparent;
+      color: var(--ash);
+      border: 1px solid var(--iron);
+      padding: 8px 16px;
+      font-size: .58rem;
+    }
+    .btn-g:hover { color: var(--white); border-color: var(--ash); }
+    .btn-g.on    { background: var(--gold-grad); color: var(--void); border-color: transparent; }
+
+    /* ============================================================
+       ANNOUNCEMENT BAR
+       ============================================================ */
+    .ann {
+      height: var(--bar-h);
+      background: var(--gold-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      font-family: var(--f-head);
+      font-size: .57rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--void);
+    }
+    .ann__sep { opacity: .35; }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--nav-h);
+      background: rgba(10,10,10,.93);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-border);
+      transition: border-color var(--t-b);
+    }
+    .hdr__inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
+    .logo__img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+    .logo__text { display: flex; flex-direction: column; line-height: 1; }
+    .logo__name {
+      font-family: var(--f-head);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo__sub {
+      font-family: var(--f-head);
+      font-size: .4rem;
+      font-weight: 600;
+      letter-spacing: .44em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    /* Nav central */
+    .nav { display: flex; align-items: center; justify-content: center; gap: 1.7rem; }
+    .nav__item { position: relative; }
+    .nav__link {
+      font-family: var(--f-head);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--mist);
+      transition: color var(--t-f);
+      padding-bottom: 3px;
+      position: relative;
+    }
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-grad-h);
+      transition: width var(--t-b);
+    }
+    .nav__link:hover, .nav__link.on { color: var(--gold); }
+    .nav__link:hover::after, .nav__link.on::after { width: 100%; }
+
+    /* Dropdown */
+    .nav__drop {
+      position: absolute;
+      top: calc(100% + 14px); left: 50%;
+      min-width: 152px;
+      background: var(--carbon);
+      border: 1px solid var(--gold-border);
+      padding: .35rem 0;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateX(-50%) translateY(-4px);
+      transition: opacity var(--t-b), transform var(--t-b), visibility var(--t-b);
+    }
+    .nav__item:hover .nav__drop {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav__drop-link {
+      display: block;
+      padding: .48rem 1rem;
+      font-family: var(--f-head);
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mist);
+      transition: color var(--t-f), background var(--t-f), padding-left var(--t-f);
+    }
+    .nav__drop-link:hover { color: var(--gold); background: var(--gold-glow); padding-left: 1.4rem; }
+
+    /* Acciones header derecha */
+    .hdr-acts { display: flex; align-items: center; gap: .45rem; flex-shrink: 0; }
+    .hdr-search {
+      display: flex; align-items: center;
+      border: 1px solid var(--iron);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: border-color var(--t-b);
+    }
+    .hdr-search:focus-within { border-color: var(--gold); }
+    .hdr-search__in {
+      width: 148px;
+      background: transparent;
+      border: none; outline: none;
+      color: var(--white);
+      font-family: var(--f-body);
+      font-size: .77rem;
+      padding: 6px 11px;
+    }
+    .hdr-search__in::placeholder { color: var(--ash); }
+    .hdr-search__btn { padding: 6px 9px; color: var(--ash); transition: color var(--t-f); }
+    .hdr-search__btn:hover { color: var(--gold); }
+
+    .icon-btn {
+      position: relative;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mist);
+      border-radius: 2px;
+      transition: color var(--t-f), background var(--t-f);
+    }
+    .icon-btn:hover { color: var(--gold); background: var(--gold-glow); }
+    .icon-btn__cnt {
+      position: absolute; top: 1px; right: 1px;
+      width: 15px; height: 15px;
+      background: var(--gold-grad);
+      color: var(--void);
+      border-radius: 50%;
+      font-family: var(--f-head);
+      font-size: .5rem;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+    }
+    .burger span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: var(--t-b); }
+
+    /* ============================================================
+       MOBILE DRAWER
+       ============================================================ */
+    .mob-veil {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.72);
+      z-index: 980;
+      opacity: 0; visibility: hidden;
+      transition: opacity var(--t-b), visibility var(--t-b);
+    }
+    .mob-veil.open { opacity: 1; visibility: visible; }
+    .mob-drawer {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 82%; max-width: 340px;
+      height: 100%;
+      background: var(--carbon);
+      border-left: 1px solid var(--gold-border);
+      z-index: 990;
+      padding: 2rem;
+      display: flex; flex-direction: column;
+      overflow-y: auto;
+      transition: right var(--t-b);
+    }
+    .mob-drawer.open { right: 0; }
+    .mob-drawer__close {
+      align-self: flex-end;
+      width: 34px; height: 34px;
+      border: 1px solid var(--iron);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      cursor: pointer;
+      margin-bottom: 2rem;
+      transition: all var(--t-f);
+    }
+    .mob-drawer__close:hover { border-color: var(--gold); color: var(--gold); }
+    .mob-drawer__link {
+      display: block;
+      font-family: var(--f-disp);
+      font-size: 1.85rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--mist);
+      padding: .55rem 0;
+      border-bottom: 1px solid var(--iron);
+      transition: color var(--t-f);
+    }
+    .mob-drawer__link:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      height: calc(100svh - var(--bar-h) - var(--nav-h));
+      min-height: 540px;
+      max-height: 880px;
+      overflow: hidden;
+    }
+    .hero__track { position: relative; width: 100%; height: 100%; }
+    .hero__slide {
+      position: absolute; inset: 0;
+      opacity: 0;
+      display: flex; align-items: center;
+      transition: opacity .9s ease;
+    }
+    .hero__slide.on { opacity: 1; }
+
+    /* Fondo con animación de zoom-out sutil */
+    .hero__bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 7s ease;
+    }
+    .hero__slide.on .hero__bg { transform: scale(1); }
+
+    /* Overlay gradiente asimétrico — más opaco a la izquierda para legibilidad */
+    .hero__mask {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(10,10,10,.97) 0%,
+        rgba(10,10,10,.72) 45%,
+        rgba(10,10,10,.18) 100%
+      );
+    }
+
+    .hero__body {
+      position: relative; z-index: 2;
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .hero__eyebrow {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1.1rem;
+    }
+    .hero__eyebrow-bar { width: 34px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+    /* Título grande en Bebas Neue */
+    .hero__h1 {
+      font-family: var(--f-disp);
+      font-size: clamp(3.6rem, 8.5vw, 7.6rem);
+      line-height: .92;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      max-width: 680px;
+      margin-bottom: 1.3rem;
+    }
+    .hero__h1 em { /* línea dorada dentro del título */
+      font-style: normal;
+      display: block;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero__sub {
+      font-family: var(--f-body);
+      font-size: .93rem;
+      font-weight: 300;
+      color: var(--mist);
+      max-width: 410px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .hero__ctas { display: flex; gap: .7rem; flex-wrap: wrap; }
+
+    /* Controles carousel */
+    .hero__dots {
+      position: absolute; bottom: 2rem; left: 2rem; z-index: 10;
+      display: flex; gap: .4rem;
+    }
+    .hero__dot {
+      width: 18px; height: 2px;
+      background: rgba(255,255,255,.22);
+      border: none; padding: 0; cursor: pointer;
+      transition: all var(--t-b);
+    }
+    .hero__dot.on { background: var(--gold); width: 34px; }
+
+    .hero__arrs {
+      position: absolute; bottom: 2rem; right: 2rem; z-index: 10;
+      display: flex; gap: .45rem;
+    }
+    .hero__arr {
+      width: 40px; height: 40px;
+      border: 1px solid var(--gold-border);
+      background: rgba(10,10,10,.5);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all var(--t-b);
+      backdrop-filter: blur(8px);
+    }
+    .hero__arr:hover { background: var(--gold); border-color: var(--gold); color: var(--void); }
+
+    /* Cue de scroll */
+    .hero__scroll {
+      position: absolute; bottom: 2rem; left: 50%; z-index: 10;
+      transform: translateX(-50%);
+    }
+    .hero__scroll-bar {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scPulse {
+      0%,100% { opacity:1; transform:scaleY(1); }
+      50%      { opacity:.25; transform:scaleY(.5); }
+    }
+
+    /* ============================================================
+       CATEGORÍAS
+       ============================================================ */
+    .cats {
+      padding: 3.5rem 0;
+      background: var(--carbon);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .cats__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
+    }
+    .cat-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--carbon);
+      display: block;
+      cursor: pointer;
+    }
+    .cat-card__bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform var(--t-s);
+    }
+    .cat-card:hover .cat-card__bg { transform: scale(1.05); }
+    .cat-card__veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,.9) 0%, rgba(10,10,10,.2) 55%, transparent 100%);
+    }
+    .cat-card__body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.3rem; }
+    .cat-card__cnt {
+      font-family: var(--f-head);
+      font-size: .54rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .28rem;
+    }
+    .cat-card__name {
+      font-family: var(--f-disp);
+      font-size: 2rem; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--white); line-height: 1;
+    }
+    .cat-card__go {
+      display: flex; align-items: center; gap: .4rem;
+      font-family: var(--f-head); font-size: .54rem;
+      font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-top: .45rem;
+      opacity: 0; transform: translateY(5px);
+      transition: all var(--t-b);
+    }
+    .cat-card:hover .cat-card__go { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       PRODUCTOS DESTACADOS
+       ============================================================ */
+    .prods { padding: 5rem 0; }
+    .sec-hdr {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 1.8rem; gap: 1rem;
+    }
+    .sec-title {
+      font-family: var(--f-disp);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      letter-spacing: .04em; text-transform: uppercase; line-height: 1;
+    }
+    /* Filtros rápidos */
+    .filters { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+
+    /* Grid 4 columnas — separadas por líneas de 1px */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--iron);
+      border: 1px solid var(--iron);
+    }
+
+    /* Tarjeta de producto */
+    .pc {
+      position: relative;
+      background: var(--carbon);
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      transition: background var(--t-f);
+    }
+    .pc:hover { background: var(--carbon-2); }
+    .pc__badges { position: absolute; top: .65rem; left: .65rem; z-index: 5; display: flex; flex-direction: column; gap: .3rem; }
+
+    /* Imagen — fondo blanco para que destaquen las prendas */
+    .pc__img {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+    /* Placeholder elegante mientras no hay foto real */
+    .pc__ph {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: .45rem;
+      background: linear-gradient(155deg, #f0f0ec, #e4e4e0);
+    }
+    .pc__ph-icon  { font-size: 2.6rem; opacity: .15; }
+    .pc__ph-label {
+      font-family: var(--f-head); font-size: .5rem;
+      font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: #b0b0aa;
+    }
+
+    /* Acciones rápidas sobre la imagen */
+    .pc__quick {
+      position: absolute; bottom: .55rem; left: .55rem; right: .55rem;
+      display: flex; gap: .28rem;
+      opacity: 0; transform: translateY(5px);
+      transition: all var(--t-b);
+    }
+    .pc:hover .pc__quick { opacity: 1; transform: translateY(0); }
+    .pc__sz {
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(10,10,10,.82);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--white);
+      font-family: var(--f-head); font-size: .54rem; font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all var(--t-f);
+    }
+    .pc__sz:hover { background: var(--gold); color: var(--void); border-color: var(--gold); }
+    .pc__add {
+      flex: 1; height: 30px;
+      background: var(--gold-grad); color: var(--void);
+      font-family: var(--f-head); font-size: .53rem;
+      font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: opacity var(--t-f);
+    }
+    .pc__add:hover { opacity: .88; }
+
+    /* Info de la tarjeta */
+    .pc__info { padding: .85rem .95rem; }
+    .pc__cat {
+      font-family: var(--f-head); font-size: .52rem;
+      font-weight: 600; letter-spacing: .17em; text-transform: uppercase;
+      color: var(--ash); margin-bottom: .22rem;
+    }
+    .pc__name {
+      font-family: var(--f-head); font-size: .8rem;
+      font-weight: 700; color: var(--white);
+      line-height: 1.35; margin-bottom: .5rem;
+    }
+    .pc__price {
+      font-family: var(--f-head); font-size: .93rem;
+      font-weight: 800; color: var(--gold);
+    }
+
+    /* ============================================================
+       DROP — ELEMENTO FIRMA
+       Números Bebas Neue enormes con gradiente dorado.
+       Tensión: lenguaje de lujo + urgencia de drop culture.
+       ============================================================ */
+    .drop {
+      position: relative;
+      background: var(--carbon);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 4.5rem 0;
+      overflow: hidden;
+    }
+    /* Glow ambiental muy sutil */
+    .drop::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 30%;
+      transform: translate(-50%, -50%);
+      width: 55%; height: 80%;
+      background: radial-gradient(ellipse, rgba(201,168,76,.055) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .drop__inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+
+    /* La firma visual: números gigantes */
+    .drop__clock {
+      display: flex; align-items: flex-start;
+      margin-bottom: 1.4rem;
+    }
+    .drop__unit { text-align: center; }
+    .drop__num {
+      display: block;
+      font-family: var(--f-disp);
+      font-size: clamp(5rem, 10.5vw, 10rem);
+      line-height: .9;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .drop__lbl {
+      display: block;
+      font-family: var(--f-head); font-size: .48rem;
+      font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--ash); margin-top: .28rem;
+    }
+    .drop__sep {
+      font-family: var(--f-disp);
+      font-size: clamp(4rem, 8.5vw, 8rem);
+      color: var(--iron); line-height: .93;
+      padding: 0 .12rem;
+      align-self: flex-start;
+      padding-top: .04em;
+    }
+
+    .drop__signal { display: flex; align-items: center; gap: .55rem; margin-bottom: 1.4rem; }
+    .drop__pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      animation: gPulse 2s ease-in-out infinite;
+    }
+    @keyframes gPulse {
+      0%,100% { box-shadow: 0 0 0 0   rgba(201,168,76,.5); }
+      50%      { box-shadow: 0 0 0 7px rgba(201,168,76, 0); }
+    }
+    .drop__h2 {
+      font-family: var(--f-disp);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      line-height: .95; text-transform: uppercase;
+      color: var(--white); margin-bottom: .9rem;
+    }
+    .drop__body {
+      font-family: var(--f-body); font-size: .88rem;
+      font-weight: 300; color: var(--mist);
+      line-height: 1.8; max-width: 380px; margin-bottom: 1.8rem;
+    }
+
+    /* Barra de stock */
+    .stock { margin-bottom: 1.8rem; }
+    .stock__row { display: flex; justify-content: space-between; margin-bottom: .45rem; }
+    .stock__lbl {
+      font-family: var(--f-head); font-size: .55rem;
+      font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--ash);
+    }
+    .stock__cnt {
+      font-family: var(--f-head); font-size: .55rem;
+      font-weight: 800; letter-spacing: .1em; color: var(--gold);
+    }
+    .stock__track { height: 2px; background: var(--iron); }
+    .stock__fill  { height: 100%; background: var(--gold-grad-h); }
+
+    /* Cards previas del drop */
+    .drop__prev {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: .55rem;
+    }
+    .dpv {
+      position: relative;
+      background: var(--void);
+      border: 1px solid var(--iron);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--t-b);
+    }
+    .dpv:hover { border-color: var(--gold-border); }
+    .dpv--main {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/7;
+    }
+    .dpv--side { aspect-ratio: 3/4; }
+    .dpv__badge {
+      position: absolute; top: .55rem; right: .55rem;
+      background: rgba(10,10,10,.85); border: 1px solid var(--gold-border);
+      padding: 3px 8px;
+      font-family: var(--f-head); font-size: .48rem;
+      font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+      color: var(--gold); backdrop-filter: blur(8px);
+    }
+    .dpv__ph {
+      display: flex; flex-direction: column;
+      align-items: center; gap: .4rem; opacity: .12;
+    }
+
+    /* ============================================================
+       PILARES
+       ============================================================ */
+    .pillars { padding: 5rem 0; }
+    .pillars__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--iron);
+      border: 1px solid var(--iron);
+      margin-top: 2.8rem;
+    }
+    .pillar {
+      background: var(--carbon);
+      padding: 2.4rem 2rem;
+      transition: background var(--t-b);
+    }
+    .pillar:hover { background: var(--carbon-2); }
+    .pillar__icon { font-size: 1.5rem; margin-bottom: 1.1rem; display: block; }
+    .pillar__title {
+      font-family: var(--f-disp); font-size: 1.6rem;
+      letter-spacing: .04em; text-transform: uppercase;
+      color: var(--white); margin-bottom: .55rem;
+    }
+    .pillar__txt { font-family: var(--f-body); font-size: .82rem; color: var(--mist); line-height: 1.8; }
+
+    /* ============================================================
+       ORIGINAL vs G5
+       ============================================================ */
+    .quality {
+      padding: 5rem 0;
+      background: var(--carbon);
+      border-top: 1px solid var(--gold-border);
+    }
+    .quality__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
+      margin-top: 2.8rem;
+    }
+    .qc {
+      background: var(--void);
+      padding: 2.4rem;
+      transition: background var(--t-b);
+    }
+    .qc:hover { background: var(--carbon); }
+    .qc--orig { background: linear-gradient(135deg, #0A0A0A 0%, rgba(201,168,76,.035) 100%); }
+    .qc__type {
+      font-family: var(--f-disp); font-size: 2.3rem;
+      text-transform: uppercase; color: var(--white);
+      margin: .55rem 0 .75rem;
+    }
+    .qc__desc { font-family: var(--f-body); font-size: .82rem; color: var(--mist); line-height: 1.8; margin-bottom: 1.4rem; }
+    .qc__feats { display: flex; flex-direction: column; gap: .55rem; }
+    .feat { display: flex; align-items: flex-start; gap: .55rem; font-family: var(--f-body); font-size: .8rem; color: var(--mist); line-height: 1.5; }
+    .feat__ic { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+    /* ============================================================
+       SOCIAL WALL
+       ============================================================ */
+    .social { padding: 5rem 0; }
+    .social__grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      margin-top: 1.8rem;
+    }
+    .sw-item {
+      aspect-ratio: 1;
+      background: var(--carbon);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .sw-item__over {
+      position: absolute; inset: 0;
+      background: rgba(10,10,10,.55);
+      opacity: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      transition: opacity var(--t-b);
+    }
+    .sw-item:hover .sw-item__over { opacity: 1; }
+    /* Gradientes sutiles como placeholders temáticos */
+    .sw-item:nth-child(1) { background: linear-gradient(135deg,#0f1018,#1a1a2e); }
+    .sw-item:nth-child(2) { background: linear-gradient(135deg,#0f0f0f,#1a1a1a); }
+    .sw-item:nth-child(3) { background: linear-gradient(135deg,#100a0a,#1e1010); }
+    .sw-item:nth-child(4) { background: linear-gradient(135deg,#0f0f0a,#1a1a0e); }
+    .sw-item:nth-child(5) { background: linear-gradient(135deg,#0a0f0a,#0e1e0e); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--carbon);
+      border-top: 1px solid var(--gold-border);
+      padding: 4.5rem 0 2rem;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--iron);
+    }
+    .footer__brand-name {
+      display: block;
+      font-family: var(--f-head); font-size: 1.1rem;
+      font-weight: 900; letter-spacing: .25em; text-transform: uppercase;
+      background: var(--gold-grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .footer__brand-txt {
+      font-family: var(--f-body); font-size: .82rem;
+      color: var(--mist); line-height: 1.8; margin-bottom: 1.4rem;
+    }
+    .footer__socials { display: flex; gap: .4rem; }
+    .footer__soc {
+      width: 34px; height: 34px;
+      border: 1px solid var(--iron);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ash); border-radius: 2px;
+      transition: all var(--t-b); font-size: .9rem;
+    }
+    .footer__soc:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+    .footer__col-title {
+      font-family: var(--f-head); font-size: .55rem;
+      font-weight: 800; letter-spacing: .24em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.1rem;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: .58rem; }
+    .footer__link { font-family: var(--f-body); font-size: .8rem; color: var(--mist); transition: color var(--t-f); }
+    .footer__link:hover { color: var(--gold); }
+    .footer__bottom {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1.7rem; gap: 1rem;
+    }
+    .footer__copy { font-family: var(--f-body); font-size: .7rem; color: var(--ash); }
+    .footer__legal { display: flex; gap: 1.4rem; }
+    .footer__legal-link { font-family: var(--f-body); font-size: .7rem; color: var(--ash); transition: color var(--t-f); }
+    .footer__legal-link:hover { color: var(--mist); }
+
+    /* ============================================================
+       WHATSAPP FLOTANTE
+       ============================================================ */
+    .wa {
+      position: fixed; bottom: 1.6rem; right: 1.6rem;
+      z-index: 9000;
+      display: flex; flex-direction: column; align-items: flex-end; gap: .45rem;
+    }
+    .wa__tip {
+      background: var(--carbon);
+      border: 1px solid var(--gold-border);
+      padding: .4rem .85rem;
+      font-family: var(--f-head); font-size: .56rem;
+      font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--white); backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(4px);
+      transition: all var(--t-b);
+      pointer-events: none; white-space: nowrap;
+    }
+    .wa:hover .wa__tip { opacity: 1; transform: translateY(0); }
+    .wa__btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(37,211,102,.32);
+      transition: transform var(--t-b), box-shadow var(--t-b);
+      border: 2px solid rgba(255,255,255,.18);
+    }
+    .wa__btn:hover { transform: scale(1.1); box-shadow: 0 8px 26px rgba(37,211,102,.42); }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .rv {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+    .rv-d1 { transition-delay: .1s; }
+    .rv-d2 { transition-delay: .2s; }
+    .rv-d3 { transition-delay: .3s; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1100px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 860px) {
+      .nav, .hdr-search { display: none; }
+      .burger { display: flex; }
+      .cats__grid { grid-template-columns: repeat(2, 1fr); }
+      .drop__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pillars__grid { grid-template-columns: 1fr; }
+      .quality__grid { grid-template-columns: 1fr; }
+      .social__grid { grid-template-columns: repeat(3, 1fr); }
+      .social__grid .sw-item:nth-child(n+4) { display: none; }
+      .sec-hdr { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 1rem; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+      .hero__h1 { font-size: 3rem; }
+      .hero__sub { display: none; }
+      .ann span:nth-child(n+3) { display: none; }
+      .drop__num { font-size: 4.5rem; }
+      .drop__sep { font-size: 3.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===============================================================
+       ANNOUNCEMENT BAR
+       =============================================================== -->
+  <div class="ann" role="banner">
+    <span>⚡ Drop 01 Activo</span>
+    <span class="ann__sep">·</span>
+    <span>🚀 Despacho 24/72hs — Hub Córdoba</span>
+    <span class="ann__sep">·</span>
+    <span>💳 15% OFF por transferencia</span>
+  </div>
+
+  <!-- ===============================================================
+       HEADER
+       =============================================================== -->
+  <header class="hdr" id="js-hdr">
+    <div class="hdr__inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo" aria-label="Gigga Store — inicio">
+        <!--
+          Logo: colocá el PNG en la carpeta assets/
+          El fondo negro del logo encaja a la perfección en el header oscuro.
+        -->
+        <img
+          src="assets/logo.png"
+          alt="Gigga Store"
+          class="logo__img"
+          onerror="this.style.display='none'"
+        />
+        <div class="logo__text">
+          <span class="logo__name">Gigga</span>
+          <span class="logo__sub">Store</span>
+        </div>
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav__link on">Inicio</a>
+
+        <!-- Fútbol con submenú por liga -->
+        <div class="nav__item">
+          <a href="#" class="nav__link">Fútbol ▾</a>
+          <div class="nav__drop" role="menu">
+            <a href="#" class="nav__drop-link" role="menuitem">La Liga</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Premier League</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Serie A</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Bundesliga</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Ligue 1</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Liga Argentina</a>
+            <a href="#" class="nav__drop-link" role="menuitem">Selecciones</a>
+          </div>
+        </div>
+
+        <a href="#" class="nav__link">Streetwear</a>
+        <a href="#" class="nav__link">Vintage</a>
+        <a href="#" class="nav__link">Accesorios</a>
+
+        <!-- Drops destacado en dorado -->
+        <div class="nav__item">
+          <a href="#drop" class="nav__link" style="color:var(--gold)">Drops ▾</a>
+          <div class="nav__drop" role="menu">
+            <a href="#drop" class="nav__drop-link" role="menuitem">Drop Activo</a>
+            <a href="#"     class="nav__drop-link" role="menuitem">Originales</a>
+            <a href="#"     class="nav__drop-link" role="menuitem">Réplica G5</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Acciones (buscar, cuenta, carrito) -->
+      <div class="hdr-acts">
+        <div class="hdr-search">
+          <input
+            type="search"
+            class="hdr-search__in"
+            placeholder="Buscar..."
+            aria-label="Buscar producto"
+          />
+          <button class="hdr-search__btn" aria-label="Buscar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="#" class="icon-btn" aria-label="Mi cuenta">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+
+        <a href="#" class="icon-btn" aria-label="Carrito (2 artículos)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="icon-btn__cnt" aria-hidden="true">2</span>
+        </a>
+
+        <!-- Burger (solo mobile) -->
+        <button class="burger" id="js-burger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mob-veil"   id="js-veil"   aria-hidden="true"></div>
+  <nav class="mob-drawer" id="js-drawer" aria-label="Menú móvil" aria-hidden="true">
+    <button class="mob-drawer__close" id="js-drawer-close" aria-label="Cerrar menú">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="logo__text" style="margin-bottom:1.8rem">
+      <span class="logo__name" style="font-size:1.2rem">Gigga</span>
+      <span class="logo__sub">Store</span>
+    </div>
+    <a href="index.html" class="mob-drawer__link">Inicio</a>
+    <a href="#" class="mob-drawer__link">Fútbol</a>
+    <a href="#" class="mob-drawer__link">Streetwear</a>
+    <a href="#" class="mob-drawer__link">Vintage</a>
+    <a href="#" class="mob-drawer__link">Accesorios</a>
+    <a href="#drop" class="mob-drawer__link" style="color:var(--gold)">Drops ⚡</a>
+    <div style="margin-top:1.8rem">
+      <a
+        href="https://wa.me/5492657710378?text=Hola%20Gigga%20Store!%20Tengo%20una%20consulta."
+        class="btn btn-p"
+        target="_blank" rel="noopener noreferrer"
+        style="width:100%;justify-content:center"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribinos por WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===============================================================
+       HERO — CARRUSEL 3 SLIDES
+       =============================================================== -->
+  <section class="hero" aria-label="Portada principal">
+    <div class="hero__track" id="js-hero">
+
+      <!-- Slide 1: Nueva temporada -->
+      <div class="hero__slide on">
+        <div class="hero__bg" style="background:linear-gradient(135deg,#0e0e0e 0%,#1a1a1a 60%,#0a0a0a 100%)"></div>
+        <div class="hero__mask"></div>
+        <div class="hero__body">
+          <div class="hero__eyebrow">
+            <div class="hero__eyebrow-bar"></div>
+            <span class="u-eye">Nueva Temporada 2025/26</span>
+          </div>
+          <h1 class="hero__h1">Vístete<br><em>de Leyenda</em></h1>
+          <p class="hero__sub">Camisetas y prendas premium. Despacho en 24 a 72hs desde Córdoba a todo el interior del país.</p>
+          <div class="hero__ctas">
+            <a href="#drop" class="btn btn-p">
+              Ver Drop Activo
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#" class="btn btn-o">Ver Originales</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Calidad G5 -->
+      <div class="hero__slide">
+        <div class="hero__bg" style="background:linear-gradient(135deg,#0a0a0a 0%,#14140e 55%,#0f0f0a 100%)"></div>
+        <div class="hero__mask"></div>
+        <div class="hero__body">
+          <div class="hero__eyebrow">
+            <div class="hero__eyebrow-bar"></div>
+            <span class="u-eye">Calidad G5 — Réplica Premium</span>
+          </div>
+          <h1 class="hero__h1">Calidad<br><em>Sin Vueltas</em></h1>
+          <p class="hero__sub">Mismo gramaje, mismas costuras, mismo relieve. Lo decimos directo porque el producto lo respalda.</p>
+          <div class="hero__ctas">
+            <a href="#" class="btn btn-p">Ver Réplicas G5</a>
+            <a href="https://wa.me/5492657710378" class="btn btn-o" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Drop activo -->
+      <div class="hero__slide">
+        <div class="hero__bg" style="background:linear-gradient(135deg,#0a0a10 0%,#101018 55%,#0a0a0a 100%)"></div>
+        <div class="hero__mask"></div>
+        <div class="hero__body">
+          <div class="hero__eyebrow">
+            <div class="hero__eyebrow-bar"></div>
+            <span class="u-eye">Drop 01 — Stock Limitado</span>
+          </div>
+          <h1 class="hero__h1">Pocas<br><em>Unidades.</em></h1>
+          <p class="hero__sub">Cuando se agota el cupo, el catálogo cierra. Sin lista de espera. Sin reposición inmediata.</p>
+          <div class="hero__ctas">
+            <a href="#drop" class="btn btn-p">Reservar Ahora</a>
+            <a href="#" class="btn btn-o">Ver Catálogo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Puntos indicadores -->
+      <div class="hero__dots" id="js-hero-dots" aria-label="Navegación de slides">
+        <button class="hero__dot on" data-i="0" aria-label="Slide 1 — activo"></button>
+        <button class="hero__dot"    data-i="1" aria-label="Slide 2"></button>
+        <button class="hero__dot"    data-i="2" aria-label="Slide 3"></button>
+      </div>
+
+      <!-- Flechas -->
+      <div class="hero__arrs">
+        <button class="hero__arr" id="js-prev" aria-label="Slide anterior">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="hero__arr" id="js-next" aria-label="Slide siguiente">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Línea de scroll -->
+      <div class="hero__scroll" aria-hidden="true"><div class="hero__scroll-bar"></div></div>
+
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       CATEGORÍAS — 4 COLUMNAS
+       =============================================================== -->
+  <section class="cats" aria-label="Categorías">
+    <div class="wrap">
+      <div class="cats__grid">
+
+        <a href="#" class="cat-card rv">
+          <div class="cat-card__bg" style="background:linear-gradient(160deg,#0d1117,#1a2332)"></div>
+          <div class="cat-card__veil"></div>
+          <div class="cat-card__body">
+            <p class="cat-card__cnt">+120 productos</p>
+            <h3 class="cat-card__name">Fútbol</h3>
+            <span class="cat-card__go">Ver colección <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card rv rv-d1">
+          <div class="cat-card__bg" style="background:linear-gradient(160deg,#1a0d0d,#2a1515)"></div>
+          <div class="cat-card__veil"></div>
+          <div class="cat-card__body">
+            <p class="cat-card__cnt">+45 productos</p>
+            <h3 class="cat-card__name">Streetwear</h3>
+            <span class="cat-card__go">Ver colección <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card rv rv-d2">
+          <div class="cat-card__bg" style="background:linear-gradient(160deg,#100d1a,#1c152a)"></div>
+          <div class="cat-card__veil"></div>
+          <div class="cat-card__body">
+            <p class="cat-card__cnt">+30 productos</p>
+            <h3 class="cat-card__name">Vintage</h3>
+            <span class="cat-card__go">Ver colección <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#" class="cat-card rv rv-d3">
+          <div class="cat-card__bg" style="background:linear-gradient(160deg,#1a1500,#2a2200)"></div>
+          <div class="cat-card__veil"></div>
+          <div class="cat-card__body">
+            <p class="cat-card__cnt">+25 productos</p>
+            <h3 class="cat-card__name">Accesorios</h3>
+            <span class="cat-card__go">Ver colección <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       PRODUCTOS DESTACADOS
+       =============================================================== -->
+  <section class="prods" aria-label="Productos destacados">
+    <div class="wrap">
+
+      <div class="sec-hdr rv">
+        <div>
+          <p class="u-eye">Selección del editor</p>
+          <div class="gold-line"></div>
+          <h2 class="sec-title">Destacados</h2>
+        </div>
+        <a href="#" class="btn btn-g">
+          Ver todo el catálogo
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <!-- Filtros por calidad/categoría -->
+      <div class="filters rv" role="group" aria-label="Filtrar productos">
+        <button class="btn btn-g on" data-f="all">Todos</button>
+        <button class="btn btn-g" data-f="original">Originales</button>
+        <button class="btn btn-g" data-f="g5">Réplica G5</button>
+        <button class="btn btn-g" data-f="futbol">Fútbol</button>
+        <button class="btn btn-g" data-f="streetwear">Streetwear</button>
+        <button class="btn btn-g" data-f="vintage">Vintage</button>
+      </div>
+
+      <div class="prod-grid" id="js-grid">
+
+        <!-- Tarjeta 1 — Original / La Liga -->
+        <article class="pc rv" data-tags="original futbol">
+          <div class="pc__badges"><span class="badge badge-orig">✦ Original</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">⚽</span>
+              <span class="pc__ph-label">Real Madrid 25/26</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz" aria-label="Talla S">S</button>
+              <button class="pc__sz" aria-label="Talla M">M</button>
+              <button class="pc__sz" aria-label="Talla L">L</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">La Liga · Fútbol</p>
+            <h3 class="pc__name">Real Madrid — Titular 25/26</h3>
+            <span class="pc__price">$95.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 — G5 / Premier -->
+        <article class="pc rv rv-d1" data-tags="g5 futbol">
+          <div class="pc__badges"><span class="badge badge-g5">G5</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">⚽</span>
+              <span class="pc__ph-label">Manchester City 25/26</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__sz">XL</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Premier League · Fútbol</p>
+            <h3 class="pc__name">Manchester City — Titular 25/26</h3>
+            <span class="pc__price">$52.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 — Original / Streetwear -->
+        <article class="pc rv rv-d2" data-tags="original streetwear">
+          <div class="pc__badges"><span class="badge badge-orig">✦ Original</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">👕</span>
+              <span class="pc__ph-label">Hoodie Urbano</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">S</button>
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Streetwear</p>
+            <h3 class="pc__name">Hoodie Urbano — Negro Premium</h3>
+            <span class="pc__price">$78.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 4 — G5 / Vintage / Selecciones -->
+        <article class="pc rv rv-d3" data-tags="g5 vintage futbol">
+          <div class="pc__badges"><span class="badge badge-g5">G5</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">⚽</span>
+              <span class="pc__ph-label">Argentina 1986</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">S</button>
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Selecciones · Vintage</p>
+            <h3 class="pc__name">Argentina Retro — México 86</h3>
+            <span class="pc__price">$48.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 5 -->
+        <article class="pc rv" data-tags="original futbol">
+          <div class="pc__badges"><span class="badge badge-orig">✦ Original</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">⚽</span>
+              <span class="pc__ph-label">PSG 2025/26</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Ligue 1 · Fútbol</p>
+            <h3 class="pc__name">PSG — Titular 25/26</h3>
+            <span class="pc__price">$88.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 6 -->
+        <article class="pc rv rv-d1" data-tags="g5 futbol">
+          <div class="pc__badges"><span class="badge badge-g5">G5</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">⚽</span>
+              <span class="pc__ph-label">FC Barcelona 24/25</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">S</button>
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__sz">XL</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">La Liga · Fútbol</p>
+            <h3 class="pc__name">FC Barcelona — Titular 24/25</h3>
+            <span class="pc__price">$45.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 7 — Accesorio Original -->
+        <article class="pc rv rv-d2" data-tags="original">
+          <div class="pc__badges"><span class="badge badge-orig">✦ Original</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">🌸</span>
+              <span class="pc__ph-label">Perfume Importado</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__add" style="flex:1">Ver Detalles</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Accesorios</p>
+            <h3 class="pc__name">Perfume Urbano — Importado 50ml</h3>
+            <span class="pc__price">$65.000</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta 8 — Vintage Streetwear -->
+        <article class="pc rv rv-d3" data-tags="g5 vintage streetwear">
+          <div class="pc__badges"><span class="badge badge-g5">G5</span></div>
+          <div class="pc__img">
+            <div class="pc__ph">
+              <span class="pc__ph-icon">👕</span>
+              <span class="pc__ph-label">Track Jacket 90s</span>
+            </div>
+            <div class="pc__quick">
+              <button class="pc__sz">S</button>
+              <button class="pc__sz">M</button>
+              <button class="pc__sz">L</button>
+              <button class="pc__add">+ Carrito</button>
+            </div>
+          </div>
+          <div class="pc__info">
+            <p class="pc__cat">Streetwear · Vintage</p>
+            <h3 class="pc__name">Track Jacket 90s — Azul Royal</h3>
+            <span class="pc__price">$42.000</span>
+          </div>
+        </article>
+
+      </div><!-- /prod-grid -->
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       DROP — ELEMENTO FIRMA
+       Countdown con números Bebas Neue en gradiente dorado enorme.
+       Tensión visual entre lenguaje de lujo y urgencia del drop culture.
+       =============================================================== -->
+  <section class="drop" id="drop" aria-label="Drop activo — stock limitado">
+    <div class="wrap">
+      <div class="drop__inner">
+
+        <!-- Columna izquierda: countdown + info -->
+        <div>
+          <div class="drop__signal">
+            <div class="drop__pulse" aria-hidden="true"></div>
+            <span class="u-eye">Drop 01 — Activo Ahora</span>
+          </div>
+
+          <!-- FIRMA: números gigantes -->
+          <div class="drop__clock" aria-label="Tiempo restante del drop">
+            <div class="drop__unit">
+              <span class="drop__num" id="js-h">18</span>
+              <span class="drop__lbl">Horas</span>
+            </div>
+            <span class="drop__sep" aria-hidden="true">:</span>
+            <div class="drop__unit">
+              <span class="drop__num" id="js-m">34</span>
+              <span class="drop__lbl">Min</span>
+            </div>
+            <span class="drop__sep" aria-hidden="true">:</span>
+            <div class="drop__unit">
+              <span class="drop__num" id="js-s">00</span>
+              <span class="drop__lbl">Seg</span>
+            </div>
+          </div>
+
+          <h2 class="drop__h2">
+            Stock<br>
+            <span class="u-gold">Limitado.</span><br>
+            Decidite.
+          </h2>
+          <p class="drop__body">
+            Ventana de compra abierta. Una vez que se agota el cupo del Drop 01, el catálogo cierra hasta el próximo lanzamiento. Sin lista de espera.
+          </p>
+
+          <!-- Barra de stock visual -->
+          <div class="stock">
+            <div class="stock__row">
+              <span class="stock__lbl">Unidades restantes</span>
+              <span class="stock__cnt">8 de 35 disponibles</span>
+            </div>
+            <div class="stock__track">
+              <div
+                class="stock__fill"
+                style="width:23%"
+                role="progressbar"
+                aria-valuenow="8"
+                aria-valuemin="0"
+                aria-valuemax="35"
+                aria-label="8 de 35 unidades disponibles"
+              ></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a
+              href="https://wa.me/5492657710378?text=Hola%20Gigga%20Store!%20Vi%20el%20Drop%2001%20y%20quiero%20reservar%20mi%20unidad."
+              class="btn btn-p"
+              target="_blank" rel="noopener noreferrer"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Reservar vía WhatsApp
+            </a>
+            <a href="#" class="btn btn-o">Ver catálogo completo</a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: preview del drop -->
+        <div class="drop__prev">
+          <div class="dpv dpv--main">
+            <div class="dpv__ph" style="flex-direction:column;gap:.5rem">
+              <span style="font-size:3.5rem">⭐</span>
+              <span class="u-eye" style="opacity:.6">Estrella del Drop 01</span>
+            </div>
+            <span class="dpv__badge">Featured</span>
+          </div>
+          <div class="dpv dpv--side">
+            <div class="dpv__ph"><span style="font-size:2.2rem">⚽</span></div>
+            <span class="dpv__badge">Fútbol</span>
+          </div>
+          <div class="dpv dpv--side">
+            <div class="dpv__ph"><span style="font-size:2.2rem">👕</span></div>
+            <span class="dpv__badge">Streetwear</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       PILARES DE MARCA — LAS 3Ps ADAPTADAS PARA EL CLIENTE
+       =============================================================== -->
+  <section class="pillars" aria-label="Por qué Gigga Store">
+    <div class="wrap">
+      <div class="rv">
+        <p class="u-eye">Por qué elegirnos</p>
+        <div class="gold-line"></div>
+        <h2 class="sec-title" style="max-width:480px">Lo que nos hace<br><span class="u-gold">distintos</span></h2>
+      </div>
+      <div class="pillars__grid">
+        <div class="pillar rv">
+          <span class="pillar__icon">🔍</span>
+          <h3 class="pillar__title">Transparencia Radical</h3>
+          <p class="pillar__txt">Decimos las cosas como son. Réplica, original o vintage: cada prenda con su calificación clara y foto real del stock antes de confirmar. Cero letra chica, cero sorpresas.</p>
+        </div>
+        <div class="pillar rv rv-d1">
+          <span class="pillar__icon">⚡</span>
+          <h3 class="pillar__title">Despacho Ultra-Rápido</h3>
+          <p class="pillar__txt">Hub logístico en Córdoba Capital. Salidas todos los mediodías. En el interior del país llegás en 24 a 72 horas directo a tu domicilio o sucursal más cercana.</p>
+        </div>
+        <div class="pillar rv rv-d2">
+          <span class="pillar__icon">📦</span>
+          <h3 class="pillar__title">Unboxing Premium</h3>
+          <p class="pillar__txt">Caja rígida, papel de seda y sticker exclusivo. El ritual de recibir tu pedido es parte del producto. Sentís que te hacés un regalo premium a vos mismo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       ORIGINAL vs G5 — FAQ VISUAL
+       =============================================================== -->
+  <section class="quality" aria-label="Diferencias entre Original y Réplica G5">
+    <div class="wrap">
+      <div class="rv">
+        <p class="u-eye">Sin letra chica</p>
+        <div class="gold-line"></div>
+        <h2 class="sec-title">Original vs G5<br><span class="u-gold">¿Cuál es tu opción?</span></h2>
+      </div>
+      <div class="quality__grid">
+
+        <div class="qc qc--orig rv">
+          <span class="badge badge-orig">✦ Original</span>
+          <h3 class="qc__type">Originales</h3>
+          <p class="qc__desc">Importación directa, autenticidad verificable. Para quien no acepta alternativas.</p>
+          <div class="qc__feats">
+            <div class="feat"><span class="feat__ic">✦</span>Autenticidad 100% verificable, código QR y holograma oficial</div>
+            <div class="feat"><span class="feat__ic">✦</span>Empaque y etiquetas originales de la marca</div>
+            <div class="feat"><span class="feat__ic">✦</span>Procedencia documentada — sin dudas</div>
+            <div class="feat"><span class="feat__ic">✦</span>Precio premium por acceso y autenticidad</div>
+          </div>
+        </div>
+
+        <div class="qc rv rv-d1">
+          <span class="badge badge-g5">G5 Premium</span>
+          <h3 class="qc__type">Réplica G5</h3>
+          <p class="qc__desc">Alta fidelidad 1:1. Lo decimos abiertamente porque el producto lo sostiene solo.</p>
+          <div class="qc__feats">
+            <div class="feat"><span class="feat__ic" style="color:var(--gold)">→</span>Tela del mismo peso y gramaje que el modelo de referencia</div>
+            <div class="feat"><span class="feat__ic" style="color:var(--gold)">→</span>Costura y terminación de alta gama, fidelidad 1:1</div>
+            <div class="feat"><span class="feat__ic" style="color:var(--gold)">→</span>Lo comunicamos abiertamente: es réplica premium, no original</div>
+            <div class="feat"><span class="feat__ic" style="color:var(--gold)">→</span>Precio accesible sin comprometer la estética</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       SOCIAL WALL — INSTAGRAM / TIKTOK
+       =============================================================== -->
+  <section class="social" aria-label="Comunidad Gigga Store en redes">
+    <div class="wrap">
+      <div class="sec-hdr rv">
+        <div>
+          <p class="u-eye">La comunidad habla</p>
+          <div class="gold-line"></div>
+          <h2 class="sec-title">@giggastore</h2>
+        </div>
+        <a href="https://instagram.com/giggastore" class="btn btn-g" target="_blank" rel="noopener noreferrer">
+          Seguir en Instagram
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <!-- Conectar con Instagram Basic Display API para mostrar fotos reales -->
+      <div class="social__grid">
+        <div class="sw-item"><div class="sw-item__over"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+        <div class="sw-item"><div class="sw-item__over"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+        <div class="sw-item"><div class="sw-item__over"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+        <div class="sw-item"><div class="sw-item__over"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+        <div class="sw-item"><div class="sw-item__over"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       FOOTER
+       =============================================================== -->
+  <footer class="footer" aria-label="Pie de página">
+    <div class="wrap">
+      <div class="footer__grid">
+
+        <!-- Columna marca -->
+        <div>
+          <span class="footer__brand-name">GIGGA STORE</span>
+          <p class="footer__brand-txt">
+            La boutique digital de indumentaria premium del interior de Argentina. Transparencia, velocidad y calidad — sin vueltas. Hub logístico en Córdoba Capital.
+          </p>
+          <div class="footer__socials">
+            <a href="https://instagram.com/giggastore"  class="footer__soc" aria-label="Instagram"  target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://tiktok.com/@giggastore"    class="footer__soc" aria-label="TikTok"     target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.87a8.18 8.18 0 0 0 4.78 1.52V7.01a4.85 4.85 0 0 1-1.01-.32z"/></svg>
+            </a>
+            <a href="https://wa.me/5492657710378"       class="footer__soc" aria-label="WhatsApp"   target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tienda -->
+        <div>
+          <p class="footer__col-title">Tienda</p>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Fútbol</a></li>
+            <li><a href="#" class="footer__link">Streetwear</a></li>
+            <li><a href="#" class="footer__link">Vintage</a></li>
+            <li><a href="#" class="footer__link">Accesorios</a></li>
+            <li><a href="#drop" class="footer__link" style="color:var(--gold)">Drop Activo ⚡</a></li>
+          </ul>
+        </div>
+
+        <!-- Información -->
+        <div>
+          <p class="footer__col-title">Información</p>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Política de Envíos</a></li>
+            <li><a href="#" class="footer__link">Cambios y Devoluciones</a></li>
+            <li><a href="#" class="footer__link">Guía de Talles</a></li>
+            <li><a href="#" class="footer__link">Original vs G5 — FAQ</a></li>
+            <li><a href="#" class="footer__link">Métodos de Pago</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+          <p class="footer__col-title">Contacto</p>
+          <ul class="footer__links">
+            <li>
+              <a href="https://wa.me/5492657710378" class="footer__link" target="_blank" rel="noopener noreferrer">
+                📱 +54 9 2657 71-0378
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/giggastore" class="footer__link" target="_blank" rel="noopener noreferrer">
+                📸 @giggastore
+              </a>
+            </li>
+            <li style="color:var(--ash);font-size:.78rem;margin-top:.4rem;line-height:1.7">
+              🕐 Lunes a Sábados<br>
+              <span style="color:var(--mist)">9:00 a 20:00 hs (ARG)</span>
+            </li>
+            <li style="color:var(--ash);font-size:.78rem;margin-top:.3rem;line-height:1.7">
+              🚚 Despacho diario al mediodía<br>
+              <span style="color:var(--mist)">Hub Córdoba Capital</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Gigga Store. Todos los derechos reservados. Hub logístico: Córdoba, Argentina.</p>
+        <div class="footer__legal">
+          <a href="#" class="footer__legal-link">Términos y Condiciones</a>
+          <a href="#" class="footer__legal-link">Privacidad</a>
+          <a href="#" class="footer__legal-link">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===============================================================
+       WHATSAPP FLOTANTE
+       =============================================================== -->
+  <div class="wa" aria-label="Contacto rápido por WhatsApp">
+    <div class="wa__tip" aria-hidden="true">Consultas en tiempo real 💬</div>
+    <a
+      href="https://wa.me/5492657710378?text=Hola%20Gigga%20Store!%20Tengo%20una%20consulta."
+      class="wa__btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir chat de WhatsApp con Gigga Store"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+
+
+  <!-- ===============================================================
+       JAVASCRIPT — Módulos inline
+       =============================================================== -->
+  <script>
+    /* ---------------------------------------------------------------
+       MÓDULO: Hero Carousel
+       autoplay de 5s, control por dots/flechas/swipe touch
+       --------------------------------------------------------------- */
+    (function () {
+      const slides  = document.querySelectorAll('.hero__slide');
+      const dots    = document.querySelectorAll('.hero__dot');
+      const prev    = document.getElementById('js-prev');
+      const next    = document.getElementById('js-next');
+      let cur       = 0;
+      let timer     = null;
+      const DELAY   = 5000;
+
+      function goTo(i) {
+        slides[cur].classList.remove('on');
+        dots[cur].classList.remove('on');
+        cur = (i + slides.length) % slides.length;
+        slides[cur].classList.add('on');
+        dots[cur].classList.add('on');
+        dots[cur].setAttribute('aria-label', `Slide ${cur + 1} — activo`);
+      }
+
+      function play()  { timer = setInterval(() => goTo(cur + 1), DELAY); }
+      function reset() { clearInterval(timer); play(); }
+
+      prev.addEventListener('click', () => { goTo(cur - 1); reset(); });
+      next.addEventListener('click', () => { goTo(cur + 1); reset(); });
+      dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); reset(); }));
+
+      /* Swipe en mobile */
+      let tx = 0;
+      const track = document.getElementById('js-hero');
+      track.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend',   e => {
+        const dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 50) { goTo(dx < 0 ? cur + 1 : cur - 1); reset(); }
+      }, { passive: true });
+
+      play();
+    })();
+
+    /* ---------------------------------------------------------------
+       MÓDULO: Countdown del Drop
+       Target: 18h 34m desde carga de la página.
+       En producción: reemplazá targetTime con la fecha real del drop.
+       --------------------------------------------------------------- */
+    (function () {
+      const hEl = document.getElementById('js-h');
+      const mEl = document.getElementById('js-m');
+      const sEl = document.getElementById('js-s');
+
+      /* TARGET: cambiá este valor con la fecha/hora real de cierre del Drop */
+      const target = new Date();
+      target.setHours(target.getHours() + 18);
+      target.setMinutes(target.getMinutes() + 34);
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          hEl.textContent = mEl.textContent = sEl.textContent = '00';
+          clearInterval(id);
+          return;
+        }
+        hEl.textContent = pad(Math.floor(diff / 3600000));
+        mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+
+      tick();
+      const id = setInterval(tick, 1000);
+    })();
+
+    /* ---------------------------------------------------------------
+       MÓDULO: Mobile Drawer
+       --------------------------------------------------------------- */
+    (function () {
+      const burger = document.getElementById('js-burger');
+      const veil   = document.getElementById('js-veil');
+      const drawer = document.getElementById('js-drawer');
+      const close  = document.getElementById('js-drawer-close');
+
+      function open()  {
+        drawer.classList.add('open'); veil.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        burger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function shut()  {
+        drawer.classList.remove('open'); veil.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      burger.addEventListener('click', open);
+      close.addEventListener('click',  shut);
+      veil.addEventListener('click',   shut);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+      /* Cerrar al hacer click en un link del drawer */
+      drawer.querySelectorAll('.mob-drawer__link').forEach(l => l.addEventListener('click', shut));
+    })();
+
+    /* ---------------------------------------------------------------
+       MÓDULO: Filtros de productos
+       Muestra/oculta tarjetas según el tag seleccionado
+       --------------------------------------------------------------- */
+    (function () {
+      const btns  = document.querySelectorAll('[data-f]');
+      const cards = document.querySelectorAll('#js-grid .pc');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          /* Actualizar botones */
+          btns.forEach(b => b.classList.remove('on'));
+          btn.classList.add('on');
+
+          const f = btn.dataset.f;
+
+          /* Mostrar/ocultar tarjetas */
+          cards.forEach(card => {
+            const tags = card.dataset.tags || '';
+            const show = f === 'all' || tags.includes(f);
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+
+    /* ---------------------------------------------------------------
+       MÓDULO: Scroll Reveal (IntersectionObserver)
+       --------------------------------------------------------------- */
+    (function () {
+      const els = document.querySelectorAll('.rv');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => obs.observe(el));
+    })();
+
+    /* ---------------------------------------------------------------
+       MÓDULO: Header — borde dorado más intenso al hacer scroll
+       --------------------------------------------------------------- */
+    (function () {
+      const hdr = document.getElementById('js-hdr');
+      window.addEventListener('scroll', () => {
+        hdr.style.borderBottomColor = window.scrollY > 60
+          ? 'rgba(201,168,76,.38)'
+          : 'rgba(201,168,76,.22)';
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
